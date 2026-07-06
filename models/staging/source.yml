@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: raw
+    catalog: banking_analytics
+    schema: raw
+
+    tables:
+      - name: users_data
+
+      - name: cards_data
+
+      - name: transactions
+
+      - name: mcc_codes
+
