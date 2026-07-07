@@ -1,0 +1,83 @@
+version: 2
+
+models:
+  - name: dim_customer
+
+    columns:
+
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+
+      - name: age_group
+        tests:
+          - not_null
+
+      - name: income_band
+        tests:
+          - not_null
+
+      - name: credit_rating
+        tests:
+          - not_null
+
+
+
+  - name: dim_card
+
+    columns:
+
+      - name: card_id
+        tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        tests:
+          - not_null
+
+      - name: card_brand
+        tests:
+          - not_null
+
+      - name: card_type
+        tests:
+          - not_null
+
+      - name: credit_limit_band
+        tests:
+          - not_null
+
+
+
+  - name: dim_merchant
+
+    columns:
+
+      - name: merchant_category_code
+        tests:
+          - unique
+          - not_null
+
+      - name: merchant_category_description
+        tests:
+          - not_null
+
+      - name: merchant_group
+        tests:
+          - not_null
+
+  - name: dim_date
+
+    columns:
+
+      - name: date_key
+        tests:
+          - unique
+          - not_null
+
+      - name: full_date
+        tests:
+          - unique
+          - not_null
