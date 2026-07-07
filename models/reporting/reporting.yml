@@ -1,0 +1,85 @@
+version: 2
+
+models:
+
+  - name: customer_spending
+
+    columns:
+
+      - name: customer_id
+        tests:
+          - not_null
+
+      - name: total_transactions
+        tests:
+          - not_null
+
+      - name: total_spending
+        tests:
+          - not_null
+
+  - name: merchant_analysis
+
+    columns:
+
+      - name: merchant_category_code
+        tests:
+          - not_null
+
+      - name: total_transactions
+        tests:
+          - not_null
+
+      - name: total_revenue
+        tests:
+          - not_null
+  - name: monthly_transaction_summary
+
+    columns:
+
+      - name: year
+        tests:
+          - not_null
+
+      - name: month
+        tests:
+          - not_null
+
+      - name: total_transactions
+        tests:
+          - not_null
+
+      - name: total_revenue
+        tests:
+          - not_null
+  - name: fraud_analysis
+
+    columns:
+
+      - name: year
+        tests:
+          - not_null
+
+      - name: transaction_method
+        tests:
+          - not_null
+
+      - name: failed_transactions
+        tests:
+          - not_null
+
+  - name: executive_dashboard
+
+    columns:
+
+      - name: total_customers
+        tests:
+          - not_null
+
+      - name: total_transactions
+        tests:
+          - not_null
+
+      - name: total_revenue
+        tests:
+          - not_null

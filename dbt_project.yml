@@ -5,6 +5,9 @@
 name: 'banking_dbt'
 version: '1.0.0'
 
+vars:
+  incremental_buffer_days: 7
+
 # This setting configures which "profile" dbt uses for this project.
 profile: 'banking_dbt'
 
@@ -41,6 +44,12 @@ models:
 
     marts:
       +schema: marts
+
+      dimensions:
+        +materialized: table
+
+      facts:
+        +materialized: table
 
     reporting:
       +schema: reporting

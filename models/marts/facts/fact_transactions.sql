@@ -1,7 +1,18 @@
 {{ config(
+
     materialized='incremental',
+
+    incremental_strategy='merge',
+
     unique_key='transaction_id',
-    incremental_strategy='merge'
+
+    partition_by=['transaction_year','transaction_month'],
+
+    post_hook=[
+        "OPTIMIZE {{ this }} ZORDER BY (customer_id, transaction_timestamp)",
+        "ANALYZE TABLE {{ this }} COMPUTE STATISTICS"
+    ]
+
 ) }}
 
 WITH transactions AS (
@@ -13,27 +24,57 @@ WITH transactions AS (
 
 SELECT
 
+    ---------------------------------------------------------
     -- Primary Key
+    ---------------------------------------------------------
+
     transaction_id,
 
+    ---------------------------------------------------------
     -- Date Dimension Key
-    CAST(date_format(transaction_timestamp, 'yyyyMMdd') AS INT) AS date_key,
+    ---------------------------------------------------------
 
+    CAST(date_format(transaction_timestamp,'yyyyMMdd') AS INT) AS date_key,
+
+    ---------------------------------------------------------
+    -- Partition Columns
+    ---------------------------------------------------------
+
+    YEAR(transaction_timestamp)  AS transaction_year,
+
+    MONTH(transaction_timestamp) AS transaction_month,
+
+    ---------------------------------------------------------
     -- Foreign Keys
+    ---------------------------------------------------------
+
     customer_id,
+
     card_id,
+
     merchant_category_code,
 
-    -- Business Key
+    ---------------------------------------------------------
+    -- Business Keys
+    ---------------------------------------------------------
+
     merchant_id,
 
-    -- Transaction Details
-    transaction_timestamp,
-    transaction_method,
-    transaction_error,
+    ---------------------------------------------------------
+    -- Measures
+    ---------------------------------------------------------
 
-    -- Measure
-    transaction_amount
+    transaction_amount,
+
+    ---------------------------------------------------------
+    -- Transaction Attributes
+    ---------------------------------------------------------
+
+    transaction_timestamp,
+
+    transaction_method,
+
+    transaction_error
 
 FROM transactions
 
@@ -42,7 +83,10 @@ FROM transactions
 WHERE transaction_timestamp >= (
 
     SELECT
-        date_sub(MAX(transaction_timestamp), 7)
+        date_sub(
+            MAX(transaction_timestamp),
+            {{ var('incremental_buffer_days', 7) }}
+        )
     FROM {{ this }}
 
 )

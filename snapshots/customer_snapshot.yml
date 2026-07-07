@@ -1,0 +1,17 @@
+version: 2
+
+snapshots:
+  - name: customer_snapshot
+
+    description: >
+      SCD Type 2 snapshot tracking historical customer information.
+
+    columns:
+
+      - name: customer_id
+        tests:
+          - not_null
+
+      - name: dbt_valid_from
+
+      - name: dbt_valid_to
