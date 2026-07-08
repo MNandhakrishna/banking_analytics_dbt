@@ -6,6 +6,7 @@
         unique_key='customer_id',
         strategy='check',
         check_cols=[
+            'per_capita_income',
             'yearly_income',
             'credit_score',
             'total_debt'
@@ -30,6 +31,6 @@ SELECT
     credit_score,
     num_credit_cards
 
-FROM {{ ref('stg_users') }}
+FROM {{ ref('stg_users_data') }}
 
 {% endsnapshot %}
