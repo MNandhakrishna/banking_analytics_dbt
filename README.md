@@ -100,6 +100,8 @@ macros/
 
 ```
 
+# DBT Lineage Graph
+
 ![alt text](image.png)
 
 ---
