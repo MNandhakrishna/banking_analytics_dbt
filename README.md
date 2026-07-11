@@ -100,6 +100,8 @@ macros/
 
 ```
 
+![alt text](image.png)
+
 ---
 
 # Star Schema

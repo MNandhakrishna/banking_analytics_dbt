@@ -19,7 +19,7 @@ SELECT
 
     (
         SELECT COUNT(*)
-        FROM {{ ref('dim_card') }}
+        FROM {{ ref('dim_cards') }}
     ) AS total_cards,
 
     ---------------------------------------------------------

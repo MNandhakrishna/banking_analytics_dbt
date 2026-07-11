@@ -24,7 +24,7 @@ models:
 
 
 
-  - name: dim_card
+  - name: dim_cards
 
     columns:
 
