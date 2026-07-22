@@ -2,15 +2,29 @@ version: 2
 
 sources:
   - name: raw
+    description: Raw banking datasets loaded into Unity Catalog.
     catalog: banking_analytics
     schema: raw
 
     tables:
       - name: users_data
+        description: Raw customer information.
 
       - name: cards_data
+        description: Raw customer card information.
 
+  
+      
       - name: transactions
+        config:
+          loaded_at_field: transaction_timestamp
+          freshness:
+            warn_after:
+              count: 1
+              period: day
+            error_after:
+              count: 2
+              period: day
 
       - name: mcc_codes
-
+        description: Merchant Category Code lookup table.

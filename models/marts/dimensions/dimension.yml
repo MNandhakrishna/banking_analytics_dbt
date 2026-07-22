@@ -2,9 +2,7 @@ version: 2
 
 models:
   - name: dim_customer
-
     columns:
-
       - name: customer_id
         tests:
           - unique
@@ -12,7 +10,14 @@ models:
 
       - name: age_group
         tests:
-          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - Adult
+                  - Senior
+                  - Under 18
+                  - Young Adult
+                  - Middle Age
 
       - name: income_band
         tests:
@@ -22,12 +27,9 @@ models:
         tests:
           - not_null
 
-
-
   - name: dim_cards
 
     columns:
-
       - name: card_id
         tests:
           - unique
@@ -45,16 +47,25 @@ models:
         tests:
           - not_null
 
+      - name: has_chip
+        tests:
+          - accepted_values:
+              arguments:
+                values: [true, false]
+
+      - name: card_on_dark_web
+        tests:
+          - accepted_values:
+              arguments:
+                values: [true, false]
+
       - name: credit_limit_band
         tests:
           - not_null
 
-
-
   - name: dim_merchant
 
     columns:
-
       - name: merchant_category_code
         tests:
           - unique
@@ -71,7 +82,6 @@ models:
   - name: dim_date
 
     columns:
-
       - name: date_key
         tests:
           - unique

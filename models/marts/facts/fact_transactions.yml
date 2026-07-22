@@ -4,28 +4,39 @@ models:
   - name: fact_transactions
 
     columns:
-
       - name: transaction_id
         tests:
           - unique
           - not_null
 
-      - name: customer_id
-        tests:
-          - not_null
-
-      - name: card_id
-        tests:
-          - not_null
-
-      - name: merchant_category_code
-        tests:
-          - not_null
-
-      - name: transaction_timestamp
-        tests:
-          - not_null
-
       - name: transaction_amount
         tests:
           - not_null
+
+      - name: customer_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_id
+
+      - name: card_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_cards')
+                field: card_id
+
+      - name: merchant_category_code
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_merchant')
+                field: merchant_category_code
+
+      - name: date_key
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
